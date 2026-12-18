@@ -15,17 +15,7 @@ socket.onopen = () => {
   popIconClose.style = 'display: none;';
   popIconCheck.style = 'display: block; opcaticy: 1;';
 
-  initCamera(
-    config.video.width, config.video.height, config.video.fps
-  ).then(video => {
-    video.play()
-    video.addEventListener("loadeddata", event => {
-      cameraState.classList.remove('state-off');
-      cameraState.classList.add('state-on');
-      popConexao.style = "opacity: 0;";
-      main();
-    })
-  })
+  
 
   const canvas = document.querySelector("#pose-canvas");
   canvas.width = config.video.width;
@@ -225,27 +215,32 @@ function turnOnLed(value) {
 }
 
 async function initCamera(width, height, fps) {
-
   const constraints = {
     audio: false,
     video: {
       facingMode: "user",
-      width: width,
-      height: height,
-      frameRate: { max: fps }
+      width: { ideal: width },
+      height: { ideal: height },
+      frameRate: { ideal: fps, max: fps }
     }
   }
 
   const video = document.querySelector("#pose-video")
+  if (!video) throw new Error("Elemento #pose-video não encontrado")
   video.width = width
   video.height = height
 
-  // get video stream
-  const stream = await navigator.mediaDevices.getUserMedia(constraints)
-  video.srcObject = stream
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia(constraints)
+    video.srcObject = stream
+  } catch (err) {
+    console.log(err.name, err.message)
+    throw err
+  }
 
   return new Promise(resolve => {
-    video.onloadedmetadata = () => { 
+    video.onloadedmetadata = () => {
+      video.play()
       resolve(video)
     }
   })
@@ -257,3 +252,25 @@ function drawPoint(ctx, x, y, r, color) {
   ctx.fillStyle = color
   ctx.fill()
 }
+
+async function start() {
+  try {
+    const video = await initCamera(
+      config.video.width, config.video.height, config.video.fps
+    )
+    await video.play()
+
+    cameraState.classList.remove('state-off')
+    cameraState.classList.add('state-on')
+
+    const canvas = document.querySelector("#pose-canvas")
+    canvas.width = config.video.width
+    canvas.height = config.video.height
+
+    main()
+  } catch (err) {
+    console.error("Erro ao iniciar câmera:", err.name, err.message)
+  }
+}
+
+start()

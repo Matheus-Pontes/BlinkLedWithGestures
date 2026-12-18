@@ -14,7 +14,7 @@
 - [Figma](https://www.figma.com/design/TdetFT9IVp8JG6JoOVgbrh/TCC---PROJETO?node-id=0%3A1&t=rATlx3Um8LG6Ty1J-1)
 
 # Vídeo
-- ![Video](/Video-blink-led-with-gestures2.gif)
+- ![Video](/video.gif)
 
 # Tecnologias
 - HTML5 / CSS3 / JS

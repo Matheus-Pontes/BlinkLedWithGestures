@@ -1,10 +1,10 @@
 #include <ArduinoWebsockets.h> // Baixar a biblioteca e adicionar na IDE do Arduino
 #include <ESP8266WiFi.h> // Biblioteca para conexão WiFi no ESP8266
-#define LED_PIN D2
+#define LED_PIN D0
 
-const char* ssid = "**********";
-const char* password = "***************";
-const char* serverIP = "*************";
+const char* ssid = "MATHEUSRAFA";
+const char* password = "matheusrafa";
+const char* serverIP = "192.168.100.17";
 const int wsPort = 3000;
 
 using namespace websockets;
